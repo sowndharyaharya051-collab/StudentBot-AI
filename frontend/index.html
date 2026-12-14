@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentBot AI — Academic Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Left Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand-logo">
+                    <div class="brand-icon"><i data-lucide="graduation-cap" size="18"></i></div>
+                    <span>StudentBot AI</span>
+                </div>
+                <button class="btn btn-primary btn-full" onclick="newChat()">
+                    <i data-lucide="plus" size="16"></i> New Chat
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-link active"><i data-lucide="message-square" size="16"></i> Academic Assistant</a>
+                <a href="dashboard.html" class="nav-link"><i data-lucide="layout-dashboard" size="16"></i> Dashboard</a>
+            </nav>
+
+            <div class="history-section">
+                <input type="text" id="historySearch" class="input history-search" placeholder="Search conversations..." oninput="filterHistory(this.value)">
+                <div id="historyList" class="history-list"></div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-badge">
+                    <div id="userAvatar" class="avatar">U</div>
+                    <div class="user-meta">
+                        <strong id="userName">Loading...</strong>
+                        <span id="userRole">...</span>
+                    </div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="toggleTheme()">
+                        <i data-lucide="sun-moon" size="14"></i> Theme
+                    </button>
+                    <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="logout()">
+                        <i data-lucide="log-out" size="14"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="btn btn-ghost" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+                        <i data-lucide="panel-left" size="18"></i>
+                    </button>
+                    <span style="font-weight:600; font-size:14.5px;">Academic Assistant</span>
+                </div>
+                <div class="topbar-right">
+                    <div id="facultyUploadWrap" style="display:none;">
+                        <input type="file" id="docFileInput" accept=".pdf,.txt,.docx" style="display:none;" onchange="uploadDocument()">
+                        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('docFileInput').click()">
+                            <i data-lucide="upload" size="14"></i> Upload Syllabus/Notes
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <section id="chatContainer" class="chat-scroll">
+                <div id="welcomeBox" class="welcome-container">
+                    <h1>How can I help with your academics today?</h1>
+                    <p>Ask about attendance, internal marks, performance predictions, or drop a CSV, Excel, PDF, TXT, or DOCX file.</p>
+                    <div class="suggestion-grid">
+                        <button class="suggestion-card" onclick="sendSuggestion('What is my attendance percentage?')">
+                            <strong>Attendance Status</strong>
+                            <span>Check subject-wise % and classes needed</span>
+                        </button>
+                        <button class="suggestion-card" onclick="sendSuggestion('Show my internal marks.')">
+                            <strong>Internal Marks</strong>
+                            <span>View scores, averages, and weak subjects</span>
+                        </button>
+                        <button class="suggestion-card" onclick="sendSuggestion('Predict my future academic performance.')">
+                            <strong>Performance Forecast</strong>
+                            <span>ML-based estimate &amp; recommendations</span>
+                        </button>
+                        <button class="suggestion-card" onclick="sendSuggestion('Generate a seven-day study plan.')">
+                            <strong>7-Day Study Plan</strong>
+                            <span>Personalized schedule based on your marks</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Floating Composer -->
+            <div class="composer-wrap">
+                <div class="composer-box">
+                    <div id="filePreviewBar" class="file-chip">
+                        <span id="filePreviewText"></span>
+                        <button type="button" class="btn-ghost btn-sm" onclick="clearAttachedFile()" aria-label="Remove attachment">
+                            <i data-lucide="x" size="14"></i>
+                        </button>
+                    </div>
+                    <form id="chatForm" class="composer-row">
+                        <input type="file" id="chatFileInput" accept=".csv,.xlsx,.pdf,.txt,.docx" style="display:none;" onchange="handleChatFileSelect(this.files[0])">
+                        <button type="button" class="btn btn-ghost" title="Attach CSV, Excel, PDF, TXT, or DOCX" onclick="document.getElementById('chatFileInput').click()">
+                            <i data-lucide="paperclip" size="18"></i>
+                        </button>
+                        <textarea id="chatInput" class="composer-textarea" rows="1" placeholder="Ask StudentBot AI or drop a file..." required></textarea>
+                        <button type="submit" id="sendBtn" class="btn btn-primary">
+                            <i data-lucide="send" size="16"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — StudentBot AI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="auth-split">
+        <section class="auth-brand">
+            <div class="brand-logo">
+                <div class="brand-icon"><i data-lucide="graduation-cap" size="18"></i></div>
+                <span>StudentBot AI</span>
+            </div>
+
+            <div class="auth-hero">
+                <h1>Intelligent Academic Analytics &amp; AI Assistant</h1>
+                <p>A unified platform for students and faculty to track attendance, analyze internal marks, forecast performance, and query academic documents.</p>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <i data-lucide="sparkles" size="18"></i>
+                        <div>
+                            <strong>Hybrid AI Assistant</strong>
+                            <span>Natural language Q&amp;A across SQLite records, CSV/Excel sheets, and PDF/DOCX syllabi.</span>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i data-lucide="bar-chart-3" size="18"></i>
+                        <div>
+                            <strong>Real-Time Academic Insights</strong>
+                            <span>Subject-wise attendance tracking, marks analysis, and personalized study plans.</span>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i data-lucide="shield-check" size="18"></i>
+                        <div>
+                            <strong>Role-Based Privacy</strong>
+                            <span>Strict student data isolation with faculty-approved account onboarding.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="font-size:12.5px; color:var(--text-secondary);">
+                StudentBot AI Platform
+            </div>
+        </section>
+
+        <section class="auth-form-panel">
+            <div class="auth-card">
+                <h2 id="authTitle">Welcome back</h2>
+                <p class="auth-subtitle" id="authSubtitle">Sign in to your StudentBot AI account</p>
+
+                <!-- Login Form -->
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input class="input" type="text" id="username" required placeholder="Enter your username" autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrap">
+                            <input class="input" type="password" id="password" required placeholder="Enter your password" autocomplete="current-password">
+                            <button type="button" class="password-toggle" onclick="togglePwd('password', this)" aria-label="Toggle password visibility">
+                                <i data-lucide="eye" size="16"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" id="loginBtn" class="btn btn-primary btn-full">Sign In</button>
+                    <div id="authError" class="alert-inline"></div>
+                    <p style="margin-top:16px; font-size:13px; text-align:center; color:var(--text-secondary);">
+                        New student? <a href="#" style="color:var(--primary); font-weight:500;" onclick="toggleAuthMode(true); return false;">Create Account</a>
+                    </p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" style="display:none;">
+                    <div class="form-group">
+                        <label for="regFullName">Full Name</label>
+                        <input class="input" type="text" id="regFullName" required placeholder="e.g. Meena Devi">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regUsername">Username</label>
+                            <input class="input" type="text" id="regUsername" required placeholder="Unique username">
+                        </div>
+                        <div class="form-group">
+                            <label for="regNumber">Register Number</label>
+                            <input class="input" type="text" id="regNumber" required placeholder="e.g. 104">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regDept">Department</label>
+                        <input class="input" type="text" id="regDept" required placeholder="e.g. Artificial Intelligence">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regYear">Year</label>
+                            <input class="input" type="number" id="regYear" min="1" max="6" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regSemester">Semester</label>
+                            <input class="input" type="number" id="regSemester" min="1" max="12" value="1" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <div class="password-wrap">
+                            <input class="input" type="password" id="regPassword" minlength="6" required placeholder="Min 6 characters">
+                            <button type="button" class="password-toggle" onclick="togglePwd('regPassword', this)" aria-label="Toggle password">
+                                <i data-lucide="eye" size="16"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Confirm Password</label>
+                        <input class="input" type="password" id="regConfirmPassword" minlength="6" required placeholder="Re-enter password">
+                    </div>
+                    <button type="submit" id="regBtn" class="btn btn-primary btn-full">Create Account</button>
+                    <div id="regFeedback" class="alert-inline"></div>
+                    <p style="margin-top:16px; font-size:13px; text-align:center; color:var(--text-secondary);">
+                        Already have an account? <a href="#" style="color:var(--primary); font-weight:500;" onclick="toggleAuthMode(false); return false;">Sign In</a>
+                    </p>
+                </form>
+
+                <div class="demo-divider">
+                    Demo Accounts (Fictional)
+                    <div class="demo-grid">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemo('faculty1', 'Faculty@123')">
+                            <i data-lucide="user-check" size="14"></i> Faculty Demo
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemo('student101', 'Student@123')">
+                            <i data-lucide="user" size="14"></i> Student Demo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+        }
+        lucide.createIcons();
+
+        function togglePwd(id, btn) {
+            const input = document.getElementById(id);
+            const isPwd = input.type === "password";
+            input.type = isPwd ? "text" : "password";
+            btn.innerHTML = `<i data-lucide="${isPwd ? 'eye-off' : 'eye'}" size="16"></i>`;
+            lucide.createIcons();
+        }
+
+        function fillDemo(u, p) {
+            toggleAuthMode(false);
+            document.getElementById("username").value = u;
+            document.getElementById("password").value = p;
+        }
+
+        function toggleAuthMode(showRegister) {
+            document.getElementById("loginForm").style.display = showRegister ? "none" : "block";
+            document.getElementById("registerForm").style.display = showRegister ? "block" : "none";
+            document.getElementById("authTitle").textContent = showRegister ? "Create Student Account" : "Welcome back";
+            document.getElementById("authSubtitle").textContent = showRegister
+                ? "Requires an existing student record and faculty approval"
+                : "Sign in to your StudentBot AI account";
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById("authError");
+            const btn = document.getElementById("loginBtn");
+            errEl.className = "alert-inline";
+            btn.disabled = true;
+            btn.textContent = "Signing in...";
+
+            try {
+                const res = await fetch("/api/auth/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        username: document.getElementById("username").value.trim(),
+                        password: document.getElementById("password").value
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = "/";
+                } else {
+                    errEl.textContent = data.error || "Login failed.";
+                    errEl.className = "alert-inline error";
+                }
+            } catch {
+                errEl.textContent = "Network error. Please try again.";
+                errEl.className = "alert-inline error";
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Sign In";
+            }
+        });
+
+        document.getElementById("registerForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const fb = document.getElementById("regFeedback");
+            const btn = document.getElementById("regBtn");
+            fb.className = "alert-inline";
+            btn.disabled = true;
+            btn.textContent = "Submitting...";
+
+            const payload = {
+                full_name: document.getElementById("regFullName").value.trim(),
+                username: document.getElementById("regUsername").value.trim(),
+                register_number: document.getElementById("regNumber").value.trim(),
+                department: document.getElementById("regDept").value.trim(),
+                year: document.getElementById("regYear").value,
+                semester: document.getElementById("regSemester").value,
+                password: document.getElementById("regPassword").value,
+                confirm_password: document.getElementById("regConfirmPassword").value
+            };
+
+            try {
+                const res = await fetch("/api/auth/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    fb.textContent = data.message;
+                    fb.className = "alert-inline success";
+                    document.getElementById("registerForm").reset();
+                } else {
+                    fb.textContent = data.error || "Registration failed.";
+                    fb.className = "alert-inline error";
+                }
+            } catch {
+                fb.textContent = "Network error. Please try again.";
+                fb.className = "alert-inline error";
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Create Account";
+            }
+        });
+    </script>
+</body>
+</html>

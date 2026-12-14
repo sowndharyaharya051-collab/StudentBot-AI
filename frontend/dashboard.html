@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — StudentBot AI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-left">
+            <div class="brand-logo">
+                <div class="brand-icon"><i data-lucide="graduation-cap" size="18"></i></div>
+                <span>StudentBot AI</span>
+            </div>
+            <span id="dashRoleBadge" style="font-size:13px; color:var(--text-secondary); margin-left:8px;"></span>
+        </div>
+        <div class="topbar-right">
+            <a href="/" class="btn btn-secondary btn-sm"><i data-lucide="message-square" size="14"></i> Back to Chat</a>
+            <button class="btn btn-secondary btn-sm" onclick="toggleTheme()"><i data-lucide="sun-moon" size="14"></i> Theme</button>
+            <button class="btn btn-secondary btn-sm" onclick="logout()"><i data-lucide="log-out" size="14"></i> Logout</button>
+        </div>
+    </header>
+
+    <main class="dash-container">
+        <div id="statsGrid" class="stats-grid"></div>
+
+        <div class="charts-grid">
+            <div class="card">
+                <div class="card-header"><span class="card-title" id="chart1Title">Subject Performance</span></div>
+                <canvas id="chart1"></canvas>
+            </div>
+            <div class="card">
+                <div class="card-header"><span class="card-title" id="chart2Title">Attendance Overview</span></div>
+                <canvas id="chart2"></canvas>
+            </div>
+        </div>
+
+        <!-- Student-only Panel -->
+        <div id="studentPanel" class="card" style="display:none;">
+            <div class="card-header"><span class="card-title">ML Performance Prediction &amp; Recommendations</span></div>
+            <div id="studentPredContent" style="color:var(--text-secondary);">Loading...</div>
+        </div>
+
+        <!-- Faculty-only Panels -->
+        <div id="facultyPanels" style="display:none;">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Knowledge Base Management (documents/knowledge_base/)</span>
+                    <button class="btn btn-primary btn-sm" onclick="syncKnowledgeBase()">
+                        <i data-lucide="refresh-cw" size="14"></i> Sync Knowledge Base
+                    </button>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Filename</th><th>Type</th><th>Status</th><th>Chunks / Rows</th><th>Updated</th></tr>
+                        </thead>
+                        <tbody id="kbTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><span class="card-title">Pending Student Registrations</span></div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Username</th><th>Full Name</th><th>Reg No</th><th>Dept / Yr / Sem</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="pendingTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Students Requiring Academic Support</span>
+                    <input type="text" class="input" style="max-width:240px;" placeholder="Filter by name or reg no..." oninput="filterSupportTable(this.value)">
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Reg No</th><th>Name</th><th>Department</th><th>Reasons</th></tr>
+                        </thead>
+                        <tbody id="supportTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><span class="card-title">Add Student</span></div>
+                <form id="addStudentForm" class="inline-grid">
+                    <input class="input" type="text" id="stName" placeholder="Full Name" required>
+                    <input class="input" type="text" id="stReg" placeholder="Register No" required>
+                    <input class="input" type="text" id="stDept" placeholder="Department" required>
+                    <input class="input" type="number" id="stYear" placeholder="Year (1-4)" min="1" max="6" value="1" required>
+                    <button type="submit" class="btn btn-primary">Add Student</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><span class="card-title">Mark Attendance</span></div>
+                <form id="attForm" class="inline-grid">
+                    <input class="input" type="text" id="attReg" placeholder="Register No" required>
+                    <input class="input" type="text" id="attSubj" placeholder="Subject" required>
+                    <input class="input" type="date" id="attDate" required>
+                    <select class="select" id="attStatus">
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Save Attendance</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><span class="card-title">Enter Internal Marks</span></div>
+                <form id="marksForm" class="inline-grid">
+                    <input class="input" type="text" id="mkReg" placeholder="Register No" required>
+                    <input class="input" type="text" id="mkSubj" placeholder="Subject" required>
+                    <input class="input" type="number" id="mkScore" placeholder="Internal Mark" min="0" max="100" step="0.5" required>
+                    <button type="submit" class="btn btn-primary">Save Marks</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

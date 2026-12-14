@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+studentbot.db
+vector_store/
+models/*.pkl
+documents/*
+!documents/.gitkeep
